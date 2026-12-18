@@ -65,15 +65,13 @@ export default config;
 }
 ```
 
-## Releasing
+## Docs
 
-Changes are described with [Changesets](https://github.com/changesets/changesets): a pull request that changes the package carries one.
+What every package and project shares, written once. It ships with the package, in `node_modules/@robertoattanasio/tools/docs/`.
 
-```sh
-npx changeset
-```
-
-A GitHub action keeps a "Version Packages" pull request open with the next version and its changelog. Merging it publishes the package to npm.
+- [Code](./docs/code.md): how the code is written
+- [Package](./docs/package.md): how a package is made
+- [Release](./docs/release.md): how a package is released
 
 ## License
 
