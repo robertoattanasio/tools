@@ -67,14 +67,13 @@ export default config;
 
 ## Releasing
 
-Changes are described and versioned with [Changesets](https://github.com/changesets/changesets).
+Changes are described with [Changesets](https://github.com/changesets/changesets): a pull request that changes the package carries one.
 
 ```sh
 npx changeset
-npx changeset version
-git commit -am "Release x.y.z"
-npm run build:release
 ```
+
+A GitHub action keeps a "Version Packages" pull request open with the next version and its changelog. Merging it publishes the package to npm.
 
 ## License
 
