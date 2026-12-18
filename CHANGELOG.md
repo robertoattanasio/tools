@@ -1,5 +1,10 @@
 # @robertoattanasio/tools
 
+## 0.2.0
+### Minor Changes
+
+- 8228d93: The shared docs, in `docs/`: how the code is written, how a package is made, how it is released. The release steps as a workflow other repos call.
+
 ## 0.1.1
 ### Patch Changes
 
