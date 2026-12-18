@@ -44,19 +44,20 @@ jobs:
     uses: robertoattanasio/tools/.github/workflows/publish.yml@master
 ```
 
-## Setting up a package
+## A new package
 
-Once per package.
+The first version is published from the terminal, because npm knows the package only after it. It needs `npm login`.
+
+```sh
+npx tools release
+```
+
+It type-checks, builds, packs, publishes the version in `package.json` and pushes the commits and the tag.
+
+Then, once:
 
 1. On GitHub, in the repo: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests".
 2. On npm, in the package: Settings → Trusted Publisher → GitHub Actions, with the repository and `release.yml` as the workflow. No token is stored anywhere.
+3. Add `.github/workflows/release.yml`.
 
-## From the terminal
-
-```sh
-npx changeset version
-git commit -am "Release x.y.z"
-npm run build:release
-```
-
-`npm run build:release` type-checks, builds, packs, publishes and pushes the commits and the tag. It needs `npm login`.
+From there every version goes out through the pull request.

@@ -39,9 +39,6 @@
   "engines": {
     "node": ">=18"
   },
-  "scripts": {
-    "build:release": "node bin/tools.js release"
-  },
   "dependencies": {
     "@changesets/cli": "^2.31.1",
     "@eslint/js": "^9.39.5",
