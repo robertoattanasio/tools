@@ -1,5 +1,14 @@
 # @robertoattanasio/tools
 
+## 0.3.0
+### Minor Changes
+
+- 84a59ed: `tools clean`: removes dependencies, build outputs and caches from the project root.
+
+### Patch Changes
+
+- 8e7be77: `tools release` is run as `npx tools release`, for the first version of a new package: no `build:release` script in a project.
+
 ## 0.2.0
 ### Minor Changes
 
