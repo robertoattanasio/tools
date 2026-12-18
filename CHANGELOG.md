@@ -1,5 +1,10 @@
 # @robertoattanasio/tools
 
+## 0.1.1
+### Patch Changes
+
+- b4b8b0e: The package is released by a GitHub action: merging the "Version Packages" pull request publishes it to npm.
+
 ## 0.1.0
 ### Minor Changes
 
