@@ -5,24 +5,48 @@ How a package is made. The code inside it follows [code.md](./code.md).
 ## Files
 
 ```
-README.md        what it does, install, links to the docs
-CHANGELOG.md     written by Changesets
+README.md           what it does, install, links to the docs
+CHANGELOG.md        written by Changesets
 LICENSE
 package.json
 tsconfig.json
-index.ts         the barrel
+eslint.config.mjs
+.prettierignore     CHANGELOG.md, which Changesets writes
+.npmrc              the scope points to npm
+index.ts            the barrel
 src/
-docs/            one file per part of the API
+docs/               one file per part of the API
 .changeset/
 .github/workflows/release.yml
 ```
 
-- `dist` is compiled, never committed.
+- `dist` is compiled, never committed. `package-lock.json` is ignored.
 - `CLAUDE.md`, when there is one, holds only what is true in that package: its structure, its naming, how a part is added. Nothing written here is repeated there.
 
 ## Setup
 
-One dev dependency, `@robertoattanasio/tools`. It brings TypeScript, ESLint, Prettier and Changesets, the commands of `package.json` and the base of `tsconfig.json`: see the [README](../README.md).
+One dev dependency, `@robertoattanasio/tools`. It brings TypeScript, ESLint, Prettier and Changesets, and the base of `tsconfig.json`: see the [README](../README.md).
+
+## Scripts
+
+The same in every package, written with the tool they run. Scripts are always in alphabetical order, in a package and in a project:
+
+```json
+{
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "clean": "tools clean",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prettier": "prettier --write .",
+    "prettier:check": "prettier --check .",
+    "ts:check": "tsc --noEmit"
+  }
+}
+```
+
+A package that needs one more adds it in its alphabetical place.
 
 ## Conventions
 

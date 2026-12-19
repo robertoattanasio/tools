@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
@@ -23,8 +23,6 @@ const build = () => {
   run(process.execPath, [TSC]);
 };
 
-const dev = () => run(process.execPath, [TSC, "--watch", "--preserveWatchOutput"]);
-
 const release = () => {
   if (hasSources()) {
     check();
@@ -42,18 +40,23 @@ const clean = () => {
     process.exit(1);
   }
 
-  const removed = ["node_modules", "package-lock.json", "dist", "release", ".release", ".output", ".tanstack", ".vite"].filter(
-    (path) => existsSync(join(process.cwd(), path)),
-  );
+  const outputs = ["node_modules", "package-lock.json", "dist", "release", ".release", ".output", ".tanstack", ".vite"];
+  const packs = readdirSync(process.cwd()).filter((path) => path.endsWith(".tgz"));
+  const removed = [...outputs, ...packs].filter((path) => existsSync(join(process.cwd(), path)));
 
   removed.forEach((path) => {
-    rmSync(join(process.cwd(), path), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    rmSync(join(process.cwd(), path), {
+      recursive: true,
+      force: true,
+      maxRetries: 5,
+      retryDelay: 200,
+    });
   });
 
   console.log(removed.length ? `Removed ${removed.join(", ")}` : "Nothing to remove");
 };
 
-const COMMAND = { check, build, dev, release, clean };
+const COMMAND = { release, clean };
 const name = process.argv[2];
 
 if (!COMMAND[name]) {

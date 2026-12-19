@@ -4,7 +4,6 @@ import pluginReactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-/** @type {import('eslint').Linter.Config[]} */
 export default tseslint.config(
   {
     ignores: [".output", ".release", ".vercel", "dist", "lib", "node_modules"],
@@ -45,19 +44,9 @@ export default tseslint.config(
     },
   },
   {
-    files: ["src/**/*.{js,jsx,ts,tsx}"],
+    files: ["**/*.cjs"],
     rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["./*", "../*"],
-              message: "Use the ~/ alias instead of a relative import.",
-            },
-          ],
-        },
-      ],
+      "@typescript-eslint/no-require-imports": "off",
     },
   },
 );

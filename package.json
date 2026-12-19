@@ -1,7 +1,7 @@
 {
   "name": "@robertoattanasio/tools",
   "version": "0.3.0",
-  "description": "The tooling my packages and projects share: the build and release commands, the TypeScript base, the ESLint and Prettier configs.",
+  "description": "The tooling shared by Roberto Attanasio's packages and projects: the TypeScript base, the ESLint and Prettier configs, the release workflow and the shared docs.",
   "license": "MIT",
   "author": "Roberto Attanasio",
   "homepage": "https://github.com/robertoattanasio/tools#readme",
@@ -39,6 +39,14 @@
   "engines": {
     "node": ">=18"
   },
+  "scripts": {
+    "clean": "tools clean",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prettier": "prettier --write .",
+    "prettier:check": "prettier --check ."
+  },
+  "prettier": "@robertoattanasio/tools/prettier",
   "dependencies": {
     "@changesets/cli": "^2.31.1",
     "@eslint/js": "^9.39.5",
