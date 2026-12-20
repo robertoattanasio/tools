@@ -14,7 +14,6 @@ package.json
 tsconfig.json
 eslint.config.mjs
 .prettierignore     CHANGELOG.md, which Changesets writes
-.npmrc              the scope points to npm
 index.ts            the barrel
 src/
 docs/               one file per part of the API
