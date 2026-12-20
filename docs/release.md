@@ -4,6 +4,14 @@ How a package is released. The same in every package: nothing about it is writte
 
 ## A change
 
+Every change starts from an issue and lives on its own branch, named `issues/<issue number>`, created from `master` and linked to the issue. One issue, one branch.
+
+```sh
+gh issue develop 12 --name issues/12 --base master --checkout
+```
+
+The branch reaches `master` through a pull request that closes the issue, with `Closes #12` in its description.
+
 A change that should reach the users of the package carries a changeset.
 
 ```sh

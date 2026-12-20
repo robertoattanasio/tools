@@ -109,6 +109,10 @@ What every package and project shares, written once. It ships with the package, 
 - [Package](./docs/package.md): how a package is made
 - [Release](./docs/release.md): how a package is released
 
+## Contributing
+
+See the [contributing guide](https://github.com/robertoattanasio/.github/blob/master/CONTRIBUTING.md): how to report a bug, write an issue and submit a pull request.
+
 ## License
 
 [MIT](./LICENSE)
