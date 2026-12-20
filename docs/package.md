@@ -8,6 +8,8 @@ How a package is made. The code inside it follows [code.md](./code.md).
 README.md           what it does, install, links to the docs
 CHANGELOG.md        written by Changesets
 LICENSE
+AGENTS.md           what is true in this package, for every agent
+CLAUDE.md           imports AGENTS.md and the shared docs
 package.json
 tsconfig.json
 eslint.config.mjs
@@ -21,7 +23,15 @@ docs/               one file per part of the API
 ```
 
 - `dist` is compiled, never committed. `package-lock.json` is ignored.
-- `CLAUDE.md`, when there is one, holds only what is true in that package: its structure, its naming, how a part is added. Nothing written here is repeated there.
+- `AGENTS.md` holds only what is true in that package: its structure, its naming, how a part is added. Nothing written here is repeated there. It links these docs, for the agents that follow links.
+- `CLAUDE.md` holds no rule of its own. It imports `AGENTS.md` and these docs, so Claude loads them in every session:
+
+  ```markdown
+  @AGENTS.md
+  @node_modules/@robertoattanasio/tools/docs/code.md
+  @node_modules/@robertoattanasio/tools/docs/package.md
+  @node_modules/@robertoattanasio/tools/docs/release.md
+  ```
 
 ## Setup
 
