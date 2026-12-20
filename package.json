@@ -1,6 +1,6 @@
 {
   "name": "@robertoattanasio/tools",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "The tooling shared by Roberto Attanasio's packages and projects: the TypeScript base, the ESLint and Prettier configs, the release workflow and the shared docs.",
   "license": "MIT",
   "author": "Roberto Attanasio",
