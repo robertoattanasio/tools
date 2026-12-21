@@ -1,5 +1,10 @@
 # @robertoattanasio/tools
 
+## 0.5.0
+### Minor Changes
+
+- 809e28c: Docs: `package.md` says that the rules of a package live in `AGENTS.md` and that `CLAUDE.md` imports it and the shared docs. `release.md` says that every change starts from an issue, on a branch named `issues/<issue number>`.
+
 ## 0.4.0
 ### Minor Changes
 
